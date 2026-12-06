@@ -5,6 +5,16 @@ about how to read this document in [CONTRIBUTING.md](/CONTRIBUTING.md).
 
 ## Unreleased
 
+### Added
+
+- `web`: `MOUSEHOLE_BASE_PATH` serves the whole app — UI and API — under a URL
+  path prefix such as `/mousehole`, so Mousehole can share a hostname with other
+  apps behind a reverse proxy. Every route and redirect follows the prefix, and
+  the bundle is built with relative asset URLs, so one build works at the origin
+  root and under any prefix. The UI is served at `<prefix>/web/`; the slash-less
+  form redirects there, at the origin root too. See
+  [Hosting Under a Subpath](/docs/hosting-under-a-subpath.md).
+
 ### Fixed
 
 - `time`: Preserve recorded instants when server and browser timezone rules
